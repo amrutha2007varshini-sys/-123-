@@ -42,10 +42,3 @@ public/
 
 ## Future improvements
 Rate limiting, user accounts, a shared database and client reply links.
-
-## AI disclosure
-Code was written with help from Claude (Anthropic). The app uses Google Gemini for analysis and planning.
-
-## Team
-- [Name]: [contribution]
-- [Name]: [contribution]
