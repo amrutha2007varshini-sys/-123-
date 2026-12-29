@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefReady: turn a request into a clear brief</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>BriefReady</h1>
+    <p>Paste a project request. See what is agreed, what is vague and what is still missing.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Paste the client’s request</h2>
+      <textarea id="request" rows="6" aria-label="Client request" placeholder="Example: Build a modern website quickly."></textarea>
+      <div class="row">
+        <button id="analyze" class="primary">Review request</button>
+        <button id="sample">Try an example</button>
+        <button id="clear">Start over</button>
+      </div>
+      <p id="error" role="alert"></p>
+    </section>
+
+    <div id="results" hidden>
+      <section>
+        <h2>2. Review</h2>
+        <p><strong id="score"></strong></p>
+        <progress id="bar" max="100" value="0" aria-label="Brief readiness"></progress>
+        <p class="hint">Original request (vague words are highlighted)</p>
+        <blockquote id="original"></blockquote>
+      </section>
+
+      <section>
+        <h2>3. Questions for the client</h2>
+        <p class="hint">Most important first. Send them to your client, then type the replies here.</p>
+        <div id="items"></div>
+        <div class="row">
+          <button id="copyQuestions">Copy questions</button>
+          <button id="assist" class="primary">Use BriefReady Assist</button>
+          <button id="undoAssist">Remove suggestions</button>
+        </div>
+        <p class="hint">Assist fills unanswered points with standard suggestions from built-in rules. The client still needs to approve them.</p>
+      </section>
+
+      <section>
+        <h2>4. Deliverables checklist</h2>
+        <ul id="checklist"></ul>
+      </section>
+
+      <section>
+        <h2>5. Your brief</h2>
+        <label>Project name <input id="name" placeholder="Bakery website"></label>
+        <textarea id="brief" rows="20" aria-label="Editable brief"></textarea>
+        <div class="row">
+          <button id="copyBrief" class="primary">Copy brief</button>
+          <button id="pdf">Save as PDF</button>
+          <button id="txt">Download text file</button>
+          <button id="rebuild">Rebuild from answers</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <pre id="printArea"></pre>
+  <script src="script.js"></script>
+</body>
+</html>
